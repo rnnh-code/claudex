@@ -1,0 +1,10 @@
+# claudex: Claude Code pointed at a local CLIProxyAPI, answering with an OpenAI model.
+# Copy into ~/.zshrc. Replace YOUR-LOCAL-KEY with the key from your cliproxyapi.conf,
+# and gpt-6.2-astra (twice) with the model you want.
+# Adjust the path to claude if yours is elsewhere (check with: which claude).
+
+alias claudex='ANTHROPIC_BASE_URL=http://127.0.0.1:8317 ANTHROPIC_AUTH_TOKEN=YOUR-LOCAL-KEY CLAUDE_CODE_SUBAGENT_MODEL=gpt-6.2-astra CLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1 CLAUDE_CODE_EFFORT_LEVEL=high CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3 ENABLE_TOOL_SEARCH=false /opt/homebrew/bin/claude --model gpt-6.2-astra'
+
+# Same thing with Claude Code's permission prompts skipped. The model can then run shell commands
+# that reach files outside the project, so Anthropic recommends a container or VM for this flag.
+alias claudex-auto='claudex --dangerously-skip-permissions'
